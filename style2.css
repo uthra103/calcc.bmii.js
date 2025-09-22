@@ -1,0 +1,93 @@
+body {
+  background: linear-gradient(to bottom, #a0eaff, #cceeff);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card-box {
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  text-align: center;
+  padding: 25px 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card-box:hover {
+  transform: scale(1.05);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.card-box.active {
+  border: 2px solid #007bff;
+  /* blue border */
+  background: rgba(0, 0, 0, 0.1);
+  /* light blue bg */
+  transform: scale(1.05);
+  /* keep slight zoom */
+}
+
+.male-icon {
+  font-size: 60px;
+  color: blue;
+}
+
+.female-icon {
+  font-size: 60px;
+  color: deeppink;
+}
+
+.label {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.slider-box {
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.value-box {
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid #e0e0e0;
+  border-radius: 15px;
+  text-align: center;
+  padding: 25px 15px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.1);
+}
+
+.btn-bmi {
+  background: #004080;
+  color: #fff;
+  font-size: 20px;
+  padding: 12px;
+  border-radius: 30px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+#Weight,
+#age {
+  width: 60px;
+  font-size: 20px;
+}
+
+.modal-body {
+  background-color: #baedfb;
+}
+
+.modal-body span {
+  color: #004080;
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- css -->
+  <link rel="stylesheet" href="./style2.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h4 class="text-center fw-bold mb-4">BMI Calculator</h4>
+
+    <!-- Gender-->
+    <div class="row g-3">
+      <div class="col-6">
+        <div class="card-box" id="maleBox">
+          <i class="fas fa-mars male-icon" id="male"></i>
+          <div class="label">Male</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card-box" id="femaleBox">
+          <i class="fas fa-venus female-icon" id="female"></i>
+          <div class="label">Female</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Height -->
+    <div class="slider-box " id="height">
+      <h5 class="fw-bold">Height</h5>
+      <div class="d-flex justify-content-between px-2">
+        <span>0 cm</span>
+        <span id="heightValue">150 cm</span>
+      </div>
+      <input type="range" min="0" max="220" value="150" class="form-range mt-2" id="heightRange">
+    </div>
+
+    <!-- Weight & Age -->
+    <div class="row g-3">
+      <div class="col-6">
+        <div class="value-box">
+          <h6 class="fw-bold">Weight</h6>
+          <input type="number" placeholder="70" id="weight" class="form-control text-center">
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="value-box">
+          <h6 class="fw-bold">Age</h6>
+          <input type="number" placeholder="18" id="age" class="form-control text-center"
+            style="width: 120px; height: 40px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button class="btn btn-primary mt-3 w-100" id="bmi">Calculate BMI</button>
+
+    <!-- Result -->
+    <div class="mt-3 text-center">
+      <h5 id="result"></h5>
+    </div>
+  </div>
+
+  <!-- Modals-->
+
+  <!-- Underweight  -->
+  <div class="modal fade" id="underweightModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-danger">⚠️ Underweight</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+          <h2>Solution is here:</h2>
+          Being underweight means your body may not be getting enough <span>nutrients</span> to stay healthy.
+          To gain weight in a healthy way, eat <span>frequent balanced meals</span> that include whole grains, fruits,
+          vegetables,
+          lean proteins, and healthy fats like <span>nuts and avocados.</span>
+          Include <span>calorie-rich snacks </span>such as smoothies, nut butters, or cheese.
+          Strength-training exercises can help build muscle mass.
+          If you remain underweight, consult a doctor or dietitian for <span>personalized guidance.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Normal Weight  -->
+  <div class="modal fade" id="normalModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-success">✅ Normal Weight Solution</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Great job! Your BMI falls in the <span>normal </span>weight range.
+            To maintain a <span>healthy lifestyle</span>, keep eating a balanced diet rich in vegetables, fruits, whole
+            grains,
+            and
+            proteins.
+            Stay <span>physically active </span>for at least 30 minutes a day, manage stress, and get
+            <span>enough sleep.</span>
+            Continue your healthy habits to sustain your current weight and overall well-being.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overweight  -->
+  <div class="modal fade" id="overweightModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-warning">⚠️ Overweight Solution</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Your BMI suggests you are <span>overweight.</span>
+            To move towards a healthier weight, focus on <span>portion control</span>and reduce foods high in sugar,
+            refined carbs,
+            and <span>unhealthy fats</span>.
+            Incorporate more vegetables, <span>lean proteins</span>, and whole grains into your meals.
+            Regular physical activity like <span> brisk walking</span>
+            , cycling, or swimming can help manage weight.
+            Try to aim for at least 150 minutes of <span>exercise per week.</span>
+            Seek advice from a healthcare professional if needed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Obesity  -->
+  <div class="modal fade" id="obesityModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-danger">⚠️ Obesity Solution</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Your BMI falls in the <span>obesity range.</span>
+            Obesity can increase the risk of <span>heart disease</span>, diabetes, and other health problems.
+            To reduce <span>weight safely</span>, follow a balanced diet with <span>fewer processed foods</span>, sugary
+            drinks, and
+            high-calorie
+            snacks.
+            Focus on <span>vegetables</span>, fruits, whole grains, and lean proteins.
+            Engage in <span>regular exercise</span>, aiming for at least 30–60 minutes a day.
+            Consult a healthcare provider or dietitian for a <span>personalized plan.</span>
+
+            Small lifestyle changes made consistently can make a big difference in your health.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script>
+    const heightRange = document.getElementById("heightRange");
+    const heightValue = document.getElementById("heightValue");
+    const bmiBtn = document.getElementById("bmi");
+    const result = document.getElementById("result");
+
+    let selectedGender = "";
+
+    // update height text
+    heightRange.addEventListener("input", () => {
+      heightValue.textContent = heightRange.value + " cm";
+    });
+
+    // gender selection
+    document.getElementById("maleBox").addEventListener("click", () => {
+      selectedGender = "Male";
+      document.getElementById("maleBox").style.border = "2px solid blue";
+      document.getElementById("femaleBox").style.border = "none";
+    });
+
+    document.getElementById("femaleBox").addEventListener("click", () => {
+      selectedGender = "Female";
+      document.getElementById("femaleBox").style.border = "2px solid pink";
+      document.getElementById("maleBox").style.border = "none";
+    });
+
+    // calculate BMI
+    bmiBtn.addEventListener("click", () => {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const age = parseInt(document.getElementById("age").value);
+      const height = parseFloat(heightRange.value) / 100; // convert cm to m
+
+      if (!selectedGender) {
+        alert("Please select gender!");
+        return;
+      }
+      if (!weight || !age || !height) {
+        alert("Please enter all values!");
+        return;
+      }
+
+      const bmi = (weight / (height * height)).toFixed(2);
+
+      let category = "";
+      let modalId = "";
+
+      if (bmi < 18.5) {
+        category = "Underweight";
+        modalId = "underweightModal";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        category = "Normal weight";
+        modalId = "normalModal";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        category = "Overweight";
+        modalId = "overweightModal";
+      } else {
+        category = "Obesity";
+        modalId = "obesityModal";
+      }
+
+      result.innerHTML = `Gender: <b>${selectedGender}</b><br>
+                          BMI: <b>${bmi}</b><br>
+                          Category: <b>${category}</b>`;
+
+      // Show respective modal
+      const modal = new bootstrap.Modal(document.getElementById(modalId));
+      modal.show();
+    });
+  </script>
+
+</body>
+
+</html>

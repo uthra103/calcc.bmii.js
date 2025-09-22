@@ -1,0 +1,39 @@
+body {
+  background: url('https://static.vecteezy.com/system/resources/previews/023/417/426/original/medical-infographic-banner-background-clinic-pharmacy-laboratory-test-and-research-healthcare-concept-backdrop-illustration-vector.jpg');
+}
+
+.main {
+  margin-top: 210px;
+}
+
+.home h1 {
+  color: rgb(0, 68, 129);
+  font-weight: 700;
+  font-size: 150px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.home h3 {
+  color: rgb(0, 68, 129);
+  font-size: 50px;
+  font-weight: 600;
+  margin-top: -20px;
+  /* font-family: "Epunda Slab", serif; */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.home p {
+  color: rgb(67, 135, 194);
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main button {
+  background-color: rgb(0, 68, 129);
+  color: white;
+  width: 200px;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-weight: bold;
+
+}
